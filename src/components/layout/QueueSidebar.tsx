@@ -131,6 +131,7 @@ export function QueueSidebar({ bare = false }: { bare?: boolean }) {
         id?: string | number;
         documentId?: string;
         regDate?: string;
+        createdAt?: string;
         patientId?: string;
         patientName?: string;
         room?: string;
@@ -166,6 +167,9 @@ export function QueueSidebar({ bare = false }: { bare?: boolean }) {
       return {
         id: docId,
         regDate: r.regDate || "",
+        createdAt: r.createdAt || "",
+        // id numerik = urutan pembuatan di server (documentId acak tak bisa diurut).
+        numId: typeof r.id === "number" ? r.id : Number(r.id) || 0,
         patientName: r.patientName || "",
         room: r.room || "",
         doctor: r.doctor || "",
@@ -186,8 +190,20 @@ export function QueueSidebar({ bare = false }: { bare?: boolean }) {
 
   // Pendaftaran pada tanggal terpilih — default hari ini, tanpa fallback
   // ke tanggal lain agar yang tampil selalu data hari yang dipilih.
+  // Urutan antrean: hari kunjungan terbaru di atas; yang masih aktif
+  // (Pendaftaran/Proses) di atas yang sudah Selesai. Dalam tiap kelompok,
+  // registrasi PERTAMA paling atas (waktu catat aktual createdAt — regDate
+  // dari form/modal hanya presisi tanggal); tiebreak id numerik
+  // (urutan pembuatan di server).
   const sortedRegs = useMemo(
-    () => [...registrations].sort((a, b) => b.regDate.localeCompare(a.regDate)),
+    () =>
+      [...registrations].sort(
+        (a, b) =>
+          toLocalDateStr(b.regDate).localeCompare(toLocalDateStr(a.regDate)) ||
+          Number(a.status === "Selesai") - Number(b.status === "Selesai") ||
+          a.createdAt.localeCompare(b.createdAt) ||
+          a.numId - b.numId,
+      ),
     [registrations],
   );
   const dateRegs = useMemo(

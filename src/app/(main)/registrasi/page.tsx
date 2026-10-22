@@ -88,6 +88,16 @@ export default function PendaftaranPage() {
 
   const todayStr = new Date().toISOString().slice(0, 10);
 
+  /**
+   * regDate untuk disimpan: daftar hari ini → jam aktual saat klik
+   * (agar urutan antrean benar — bukan semua menumpuk di tengah malam);
+   * tanggal lain → tengah malam tanggal tersebut (backdate/tanggal maju).
+   */
+  const resolveRegDate = (picked: string) =>
+    picked && picked !== todayStr
+      ? new Date(`${picked}T00:00:00`).toISOString()
+      : new Date().toISOString();
+
   // form pasien baru
   const [form, setForm] = useState({
     name: "",
@@ -242,9 +252,7 @@ export default function PendaftaranPage() {
         room: form.room,
         doctor: form.doctor,
         jadwal: form.jadwal || "",
-        regDate: form.regDate
-          ? new Date(`${form.regDate}T00:00:00`).toISOString()
-          : new Date().toISOString(),
+        regDate: resolveRegDate(form.regDate),
       });
 
       mutatePatients();
@@ -326,9 +334,7 @@ export default function PendaftaranPage() {
         serviceType: modalForm.serviceType,
         room: modalForm.room,
         doctor: modalForm.doctor,
-        regDate: modalForm.regDate
-          ? new Date(`${modalForm.regDate}T00:00:00`).toISOString()
-          : new Date().toISOString(),
+        regDate: resolveRegDate(modalForm.regDate),
       });
 
       mutateGlobal((key) => typeof key === "string" && key.includes(STRAPI_ENDPOINTS.registrations));

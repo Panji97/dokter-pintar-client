@@ -157,14 +157,14 @@ export function ShellProvider({
             {toasts.map((t) => (
               <div
                 key={t.id}
-                className="flex items-start gap-2.5 px-4 py-3 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl shadow-lg"
+                className="dpi-toast flex items-start gap-2.5 px-4 py-3 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl shadow-lg"
               >
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="dpi-toast-icon w-4 h-4 mt-0.5 shrink-0 text-emerald-600" />
                 <p className="flex-1">{t.message}</p>
                 <button
                   onClick={() => dismissToast(t.id)}
                   aria-label="Tutup notifikasi"
-                  className="p-1 rounded-lg text-emerald-500 hover:bg-emerald-100 hover:text-emerald-700 transition shrink-0"
+                  className="dpi-toast-close p-1 rounded-lg text-emerald-500 hover:bg-emerald-100 hover:text-emerald-700 transition shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>

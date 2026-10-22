@@ -166,6 +166,17 @@
   .dark .shadow-lg, .dark .shadow-xl { --tw-shadow-color: rgb(0 0 0 / 0.5); }
   .dark ::-webkit-scrollbar-thumb { background: #334155; }
   .dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+  /* ---- Toast notifikasi: solid (tanpa transparansi) agar terbaca ---- */
+  .dark .dpi-toast {
+    background-color: #022c22;
+    border-color: #065f46;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.55);
+  }
+  .dark .dpi-toast p { color: #ecfdf5; }
+  .dark .dpi-toast-icon { color: #34d399; }
+  .dark .dpi-toast-close { color: #6ee7b7; }
+  .dark .dpi-toast-close:hover { background-color: rgb(255 255 255 / 0.12); color: #ecfdf5; }
 }
 
 /* Dropdown/select konsisten — panah bawaan browser disembunyikan,
